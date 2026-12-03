@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Personal Budget Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="brand">💰 Budget Tracker</p>
+      <p class="hero-label">Total balance</p>
+      <h1 id="balance">Rs 0.00</h1>
+      <div class="summary">
+        <div class="stat income"><span>Income</span><strong id="total-income">Rs 0.00</strong></div>
+        <div class="stat expense"><span>Expenses</span><strong id="total-expense">Rs 0.00</strong></div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>Add transaction</h2>
+      <form id="tx-form" novalidate>
+        <label>Title
+          <input type="text" id="title" placeholder="e.g. Grocery shopping">
+        </label>
+        <div class="row">
+          <label>Amount
+            <input type="text" id="amount" inputmode="decimal" placeholder="0.00">
+          </label>
+          <label>Type
+            <select id="type">
+              <option value="income">Income</option>
+              <option value="expense" selected>Expense</option>
+            </select>
+          </label>
+        </div>
+        <label>Category
+          <select id="category">
+            <option>Salary</option>
+            <option>Food</option>
+            <option>Bills</option>
+            <option>Transport</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <button type="submit" class="btn-primary">Add transaction</button>
+        <p id="message" class="message" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-head">
+        <h2>History</h2>
+        <div class="filters">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="income">Income</button>
+          <button class="filter" data-filter="expense">Expense</button>
+        </div>
+      </div>
+      <ul id="list"></ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
